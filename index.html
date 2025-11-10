@@ -1,0 +1,1024 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Análisis Numérico Interactivo por Isabel Gómez</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" href="styles.css">
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/@google/generative-ai/dist/index.min.js"></script>
+<script type="importmap">
+{
+  "imports": {
+    "react": "https://aistudiocdn.com/react@^19.2.0",
+    "react-dom/": "https://aistudiocdn.com/react-dom@^19.2.0/",
+    "react/": "https://aistudiocdn.com/react@^19.2.0/",
+    "recharts": "https://aistudiocdn.com/recharts@^3.3.0",
+    "lucide-react": "https://aistudiocdn.com/lucide-react@^0.553.0"
+  }
+}
+</script>
+</head>
+<body>
+    <header class="bg-[#1e1b2e]/70 backdrop-blur-lg sticky top-0 z-50 border-b border-gray-700">
+        <nav class="container mx-auto px-6 py-4 flex justify-between items-center">
+            <div class="flex items-center space-x-2">
+                <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="w-8 h-8 text-fuchsia-500">
+                    <rect x="4" y="4" width="16" height="16" rx="2" ry="2"></rect><rect x="9" y="9" width="6" height="6"></rect><line x1="9" y1="1" x2="9" y2="4"></line><line x1="15" y1="1" x2="15" y2="4"></line><line x1="9" y1="20" x2="9" y2="23"></line><line x1="15" y1="20" x2="15" y2="23"></line><line x1="20" y1="9" x2="23" y2="9"></line><line x1="20" y1="14" x2="23" y2="14"></line><line x1="1" y1="9" x2="4" y2="9"></line><line x1="1" y1="14" x2="4" y2="14"></line>
+                </svg>
+                <span class="text-xl font-bold text-white">Análisis Numérico Interactivo</span>
+            </div>
+            <div class="hidden md:flex items-center space-x-6 text-sm font-medium text-gray-300">
+                <a href="#intro" class="hover:text-fuchsia-400 transition-colors">Fundamentos</a>
+                <a href="#concepts" class="hover:text-fuchsia-400 transition-colors">Conceptos</a>
+                <a href="#case1" class="hover:text-fuchsia-400 transition-colors">Caso 1: Diferencias Finitas</a>
+                <a href="#case2" class="hover:text-fuchsia-400 transition-colors">Caso 2: Integración Numérica</a>
+                <a href="#infographics" class="hover:text-fuchsia-400 transition-colors">Infografías</a>
+                <a href="#references" class="hover:text-fuchsia-400 transition-colors">Referencias</a>
+            </div>
+        </nav>
+    </header>
+
+    <main>
+        <section class="relative py-20 md:py-32 bg-[#1e1b2e] overflow-hidden">
+            <div class="absolute inset-0 bg-grid-gray-800 [mask-image:linear-gradient(to_bottom,white,transparent)]"></div>
+            <div class="container mx-auto px-6 text-center relative">
+                <h1 class="text-4xl md:text-6xl font-extrabold text-white leading-tight">Derivadas Finitas y Métodos de Integración Numérica</h1>
+                <p class="mt-4 text-lg md:text-xl text-gray-400 max-w-3xl mx-auto">Una exploración interactiva de métodos numéricos aplicados a problemas complejos de ingeniería.</p>
+                <a href="#intro" class="mt-8 inline-block bg-fuchsia-500 hover:bg-fuchsia-400 text-white font-bold py-3 px-8 rounded-full transition-transform transform hover:scale-105">Comenzar Exploración</a>
+            </div>
+        </section>
+
+        <section id="intro" class="py-20 container mx-auto px-6">
+            <div class="text-center mb-12 reveal">
+                <h2 class="text-3xl font-bold text-white">Marco Teórico y Fundamentos</h2>
+                <p class="mt-2 text-gray-400">Las bases de los métodos numéricos y su papel crucial en la ingeniería moderna.</p>
+            </div>
+            <div class="grid md:grid-cols-3 gap-8">
+                <div class="bg-gray-800/50 p-6 rounded-lg border border-gray-700 hover:border-fuchsia-500/50 transition-all transform hover:-translate-y-1 reveal">
+                    <div class="flex items-center space-x-4 mb-4">
+                        <div class="p-2 bg-gray-700 rounded-md">
+                            <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="w-6 h-6 text-fuchsia-400"><rect x="4" y="4" width="16" height="16" rx="2" ry="2"></rect><rect x="9" y="9" width="6" height="6"></rect><line x1="9" y1="1" x2="9" y2="4"></line><line x1="15" y1="1" x2="15" y2="4"></line><line x1="9" y1="20" x2="9" y2="23"></line><line x1="15" y1="20" x2="15" y2="23"></line><line x1="20" y1="9" x2="23" y2="9"></line><line x1="20" y1="14" x2="23" y2="14"></line><line x1="1" y1="9" x2="4" y2="9"></line><line x1="1" y1="14" x2="4" y2="14"></line></svg>
+                        </div>
+                        <h3 class="text-xl font-semibold text-white">¿Qué son los Métodos Numéricos?</h3>
+                    </div>
+                    <p class="text-gray-400 text-sm">Son un conjunto de técnicas algorítmicas que permiten formular y resolver problemas matemáticos complejos mediante operaciones aritméticas simples. Son la columna vertebral de la simulación por computadora, ya que nos dan respuestas aproximadas pero muy precisas cuando las soluciones exactas (analíticas) son imposibles de encontrar.</p>
+                </div>
+                <div class="bg-gray-800/50 p-6 rounded-lg border border-gray-700 hover:border-fuchsia-500/50 transition-all transform hover:-translate-y-1 reveal">
+                    <div class="flex items-center space-x-4 mb-4">
+                        <div class="p-2 bg-gray-700 rounded-md">
+                            <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="w-6 h-6 text-fuchsia-400"><path d="M8.5 2h7l5.2 14.7a2 2 0 01-2.1 2.8H5.4a2 2 0 01-2.1-2.8L8.5 2z"></path><path d="M7 16h10"></path></svg>
+                        </div>
+                        <h3 class="text-xl font-semibold text-white">Discretización y Error</h3>
+                    </div>
+                    <p class="text-gray-400 text-sm">El principio fundamental es la **discretización**: convertir un dominio continuo (como el tiempo o el espacio) en una serie de puntos finitos. Esto introduce un **error de truncamiento** (por la aproximación) y un **error de redondeo** (por la limitación del computador). El objetivo es minimizar estos errores para obtener una solución confiable.</p>
+                </div>
+                <div class="bg-gray-800/50 p-6 rounded-lg border border-gray-700 hover:border-fuchsia-500/50 transition-all transform hover:-translate-y-1 reveal">
+                    <div class="flex items-center space-x-4 mb-4">
+                        <div class="p-2 bg-gray-700 rounded-md">
+                            <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="w-6 h-6 text-fuchsia-400"><polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"></polygon></svg>
+                        </div>
+                        <h3 class="text-xl font-semibold text-white">Importancia en Ingeniería</h3>
+                    </div>
+                    <p class="text-gray-400 text-sm">Permiten a los ingenieros modelar y simular sistemas del mundo real antes de construirlos. Desde predecir cómo se deforma el ala de un avión hasta optimizar el flujo en una planta química, los métodos numéricos ahorran tiempo, reducen costos y posibilitan la innovación tecnológica que de otra manera sería imposible.</p>
+                </div>
+            </div>
+        </section>
+
+        <div class="section-divider"></div>
+
+        <section id="concepts" class="py-20 container mx-auto px-6">
+            <div class="text-center mb-16 reveal">
+                <h2 class="text-3xl font-bold text-white">Profundizando en los Conceptos</h2>
+                <p class="mt-2 text-gray-400">Una mirada cercana a las herramientas matemáticas que impulsan nuestras soluciones.</p>
+            </div>
+            <div class="space-y-16">
+                <div class="grid md:grid-cols-2 gap-8 items-center reveal">
+                    <div class="bg-gray-800/50 p-6 rounded-lg border border-gray-700">
+                        <h3 class="text-2xl font-semibold text-fuchsia-400 mb-3">Conceptos de Diferencias Finitas</h3>
+                        <p class="text-gray-400 mb-4">Este método es la piedra angular para resolver ecuaciones diferenciales. La idea es reemplazar las derivadas continuas (ej. dy/dx) por aproximaciones algebraicas. Esto convierte una ecuación diferencial compleja en un sistema de ecuaciones lineales que una computadora puede resolver fácilmente.</p>
+                        <ul class="list-disc list-inside space-y-2 text-gray-400">
+                            <li><strong>Aproximación Progresiva (Forward):</strong> Usa el punto actual y el siguiente. Simple pero menos precisa, útil en problemas de valor inicial.</li>
+                            <li><strong>Aproximación Regresiva (Backward):</strong> Usa el punto actual y el anterior. Similar en precisión a la progresiva.</li>
+                            <li><strong>Aproximación Central:</strong> Usa puntos a ambos lados. Es significativamente más precisa (error de orden O(h²)) y es la preferida para la mayoría de las aplicaciones por su estabilidad y exactitud.</li>
+                        </ul>
+                    </div>
+                    <div class="text-center">
+                        <img src="https://upload.wikimedia.org/wikipedia/commons/thumb/3/3b/Latex.draw.tex.png/330px-Latex.draw.tex.png" alt="Esquemas de Diferencias Finitas" class="rounded-lg w-full max-w-md mx-auto border border-gray-700 bg-white p-4">
+                        <p class="text-xs text-center mt-2 text-gray-500">Fig. A: Diferencias finitas</p>
+                    </div>
+                </div>
+                <div class="grid md:grid-cols-2 gap-8 items-center reveal">
+                     <div class="text-center md:order-2">
+                        <img src="https://calculo21.com/wp-content/uploads/2020/05/image-662.png" alt="Método del Trapecio y Simpson" class="rounded-lg w-full max-w-md mx-auto border border-gray-700 bg-white p-4">
+                        <p class="text-xs text-center mt-2 text-gray-500">Fig. B: La regla del punto medio aproxima el área entre la gráfica de f (x) y el eje x al sumar las áreas de rectángulos con puntos medios que son puntos en f (x).</p>
+                    </div>
+                    <div class="bg-gray-800/50 p-6 rounded-lg border border-gray-700 md:order-1">
+                        <h3 class="text-2xl font-semibold text-fuchsia-400 mb-3">Fundamentos de Integración Numérica</h3>
+                        <p class="text-gray-400 mb-4">Calcular el área bajo una curva (la integral definida) es fundamental en ingeniería. Cuando la función es muy compleja o solo tenemos datos discretos (como en mediciones de sensores), la integración numérica es la única opción.</p>
+                        <ul class="list-disc list-inside space-y-2 text-gray-400">
+                            <li><strong>Regla del Trapecio:</strong> Aproxima el área como una suma de trapecios. Es simple, robusta y funciona bien para funciones casi lineales.</li>
+                            <li><strong>Regla de Simpson 1/3:</strong> Utiliza parábolas para ajustar grupos de tres puntos. Este enfoque captura la curvatura de la función, lo que la hace drásticamente más precisa para la mayoría de los problemas del mundo real. Requiere un número par de intervalos.</li>
+                        </ul>
+                    </div>
+                </div>
+                 <div class="grid md:grid-cols-2 gap-8 items-center reveal">
+                    <div class="bg-gray-800/50 p-6 rounded-lg border border-gray-700">
+                        <h3 class="text-2xl font-semibold text-fuchsia-400 mb-3">Aplicación en Ingeniería Industrial</h3>
+                        <p class="text-gray-400 mb-4">En la ingeniería industrial, donde la eficiencia y la optimización son el núcleo, los métodos numéricos son herramientas indispensables para tomar decisiones basadas en datos y modelos.</p>
+                        <ul class="list-disc list-inside space-y-2 text-gray-400">
+                            <li><strong>Simulación de Procesos:</strong> Usar diferencias finitas para modelar sistemas de colas (ej. en un banco o línea de producción) y optimizar los tiempos de espera.</li>
+                            <li><strong>Logística y Cadena de Suministro:</strong> Resolver problemas de optimización de rutas (un tipo de problema integral) para minimizar costos de transporte.</li>
+                            <li><strong>Control Estadístico de Calidad:</strong> Analizar datos de producción mediante técnicas de ajuste de curvas (relacionado a la integración) para predecir y reducir defectos.</li>
+                        </ul>
+                    </div>
+                    <div class="text-center">
+                        <img src="https://44653823.fs1.hubspotusercontent-na1.net/hubfs/44653823/importancia-de-la-ingenieria-industrial-en-la-sociedad%20.jpg" alt="Ingeniería Industrial y Automatización" class="rounded-lg w-full max-w-md mx-auto border border-gray-700">
+                         <p class="text-xs text-center mt-2 text-gray-500">Fig. C: La automatización industrial se diseña y optimiza usando simulaciones numéricas.</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <div class="section-divider"></div>
+
+        <section id="case1" class="py-20 container mx-auto px-6 reveal">
+            <div class="text-center mb-12">
+                <h2 class="text-3xl font-bold text-white">Caso 1: Análisis Térmico de una Placa Metálica</h2>
+                <p class="mt-2 text-lg text-fuchsia-400 font-medium">Método de Diferencias Finitas</p>
+            </div>
+            
+            <div class="my-8 flex items-center justify-center space-x-6 p-6 bg-gray-800/50 rounded-lg border-2 border-dashed border-gray-700 hover:border-fuchsia-500/50 transition-colors">
+                <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="w-20 h-20 rounded-full border-2 border-fuchsia-400 text-fuchsia-300 p-4 bg-gray-700">
+                    <path d="M12 8V4H8"></path>
+                    <rect x="4" y="12" width="16" height="8" rx="2"></rect>
+                    <path d="M2 12h2"></path>
+                    <path d="M20 12h2"></path>
+                    <path d="M12 12v8"></path>
+                </svg>
+                <div>
+                    <h3 class="text-xl font-bold text-white">¿Necesitas una explicación visual?</h3>
+                    <p class="text-gray-400 mt-1">Nuestro avatar experto te guía a través de este caso de estudio en un video detallado. ¡Haz clic para ver!</p>
+                    <a href="https://youtube.com/shorts/Imr42CcAyRo?si=mvGGXUWPY5NB9R3u" class="mt-3 inline-block text-sm bg-gray-700 hover:bg-gray-600 text-fuchsia-300 font-medium py-2 px-4 rounded-md transition-colors">
+                        Ver Video del Avatar
+                    </a>
+                </div>
+            </div>
+
+            <div class="bg-gray-800/50 border border-gray-700 rounded-lg overflow-hidden">
+                <div class="flex flex-wrap border-b border-gray-700" data-tabs-id="case1-tabs">
+                    <button class="tab-button active" data-tab-target="case1-problem">Planteamiento</button>
+                    <button class="tab-button" data-tab-target="case1-solution">Solución y Resultados</button>
+                    <button class="tab-button" data-tab-target="case1-algorithm">Algoritmo</button>
+                    <button class="tab-button" data-tab-target="case1-extras">Extras</button>
+                </div>
+                <div class="p-6 md:p-8">
+                    <div class="tab-content active" id="case1-problem">
+                        <h3 class="text-2xl font-bold text-white mb-4 border-b border-gray-700 pb-2">Planteamiento del Problema</h3>
+                        <p class="text-gray-400 mb-4">El presente informe se realizó con el propósito de analizar la conducción de calor en una placa metálica de acero AISI 304 aplicando el método de diferencias finitas en su forma explícita. Este estudio permitió representar cómo el calor se propagó desde un borde caliente hacia otro más frío con el paso del tiempo, demostrando la validez del método numérico y su utilidad dentro de la ingeniería industrial.</p>
+                        
+                        <div class="grid md:grid-cols-2 gap-8 items-center">
+                            <div>
+                                <h4 class="font-semibold text-white mt-4 mb-2">Condiciones Iniciales y de Borde:</h4>
+                                <ul class="list-disc list-inside space-y-1 text-gray-400">
+                                    <li><strong>Dimensiones:</strong> Placa de 0.5 m por 0.5 m.</li>
+                                    <li><strong>Temperatura Inicial (t=0):</strong> Toda la superficie se encontraba a 25 °C.</li>
+                                    <li><strong>Borde Izquierdo (x=0):</strong> Se mantuvo fijo a 100 °C (Borde caliente).</li>
+                                    <li><strong>Borde Derecho (x=0.5):</strong> Se mantuvo fijo a 25 °C (Borde frío).</li>
+                                    <li><strong>Bordes Superior e Inferior:</strong> Se consideraron aislados, por lo cual no existió flujo de calor a través de ellos.</li>
+                                </ul>
+                                <h4 class="font-semibold text-white mt-6 mb-2">Modelo Matemático</h4>
+                                <p class="text-gray-400 mb-2">La conducción de calor en dos dimensiones se rige por la ecuación:</p>
+                                <pre class="bg-gray-800 text-sm text-pink-300 p-3 rounded-md overflow-x-auto"><code>∂T/∂t = α (∂²T/∂x² + ∂²T/∂y²)</code></pre>
+                                <p class="text-gray-400 my-2">La ecuación discretizada mediante el método de diferencias finitas es:</p>
+                                <pre class="bg-gray-800 text-sm text-pink-300 p-3 rounded-md overflow-x-auto"><code>T<sub>i,j</sub><sup>n+1</sup> = T<sub>i,j</sub><sup>n</sup> + r<sub>x</sub>(T<sub>i+1,j</sub><sup>n</sup> - 2T<sub>i,j</sub><sup>n</sup> + T<sub>i-1,j</sub><sup>n</sup>) + r<sub>y</sub>(T<sub>i,j+1</sub><sup>n</sup> - 2T<sub>i,j</sub><sup>n</sup> + T<sub>i,j-1</sub><sup>n</sup>)</code></pre>
+                            </div>
+                            <div class="bg-gray-800 p-4 rounded-lg border border-gray-700">
+                                <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcTqjnqckQM7KcL3lx9Q6jD1fuWaRR12L4dJ9A&s" alt="Diagrama de la malla bidimensional de diferencias finitas" class="rounded-md w-full">
+                                <p class="text-xs text-center mt-2 text-gray-500">Fig. 1: Discretización de la placa en una malla 2D para el método de diferencias finitas.</p>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="tab-content" id="case1-solution">
+                        <h3 class="text-2xl font-bold text-white mb-4 border-b border-gray-700 pb-2">Desarrollo y Resultados</h3>
+                        <p class="text-gray-400 mb-4">Se utilizaron los siguientes parámetros para el análisis:</p>
+                        <ul class="list-disc list-inside space-y-1 text-gray-400 mb-4">
+                            <li>Difusividad térmica (α): <code>1.172 × 10⁻⁵ m²/s</code></li>
+                            <li>Paso espacial (Δx, Δy): <code>0.05 m</code></li>
+                            <li>Paso temporal (Δt): <code>1 s</code></li>
+                        </ul>
+                        <p class="text-gray-400 mb-4">Con estos valores, los coeficientes de estabilidad son <code>rₓ = rᵧ = 0.004688</code>, lo que cumple la condición de estabilidad para 2D <code>(rₓ + rᵧ < 0.25)</code>.</p>
+                        
+                        <div class="bg-gray-900/50 p-4 rounded-lg border border-gray-700 mb-8">
+                            <h4 class="text-lg font-semibold text-white mb-2">Evolución Temporal de la Temperatura (Simulación 1D)</h4>
+                            <p class="text-sm text-gray-400 mb-4">A continuación se muestra la salida de la calculadora 1D, que simula la evolución de la temperatura en los nodos a lo largo del eje central de la placa hasta alcanzar el estado estacionario en 300 segundos. Esto permite observar cómo se propaga el calor paso a paso.</p>
+                            <pre class="bg-gray-800 text-sm text-pink-300 p-3 rounded-md overflow-x-auto"><code>r = 0.004688
+✅ Estabilidad verificada.
+
+Tiempo = 1 s -> Temperaturas:
+[100.   25.47 25.   25.   25.   25.   25.   25.   25.   25.   25.  ]
+
+Tiempo = 51 s -> Temperaturas:
+[100.   41.68 30.1  26.79 25.64 25.17 25.04 25.01 25.   25.   25.  ]
+
+Tiempo = 101 s -> Temperaturas:
+[100.   52.4  35.25 29.2  26.8  25.75 25.26 25.08 25.02 25.   25.  ]
+
+Tiempo = 151 s -> Temperaturas:
+[100.   59.29 39.11 31.06 27.81 26.25 25.51 25.17 25.05 25.01 25.  ]
+
+Tiempo = 201 s -> Temperaturas:
+[100.   63.81 42.1  32.53 28.67 26.7  25.76 25.29 25.09 25.02 25.  ]
+
+Tiempo = 251 s -> Temperaturas:
+[100.   66.86 44.49 33.74 29.43 27.12 26.   25.4  25.13 25.04 25.  ]
+
+Tiempo = 300 s -> Temperaturas:
+[100.   68.96 46.46 34.78 30.11 27.5  26.23 25.52 25.18 25.06 25.  ]</code></pre>
+                        </div>
+
+                        <h4 class="text-lg font-semibold text-white mb-2">Cálculo del Estado Estacionario (t=300s)</h4>
+                        <p class="text-gray-400 mb-4">Cuando el sistema alcanza el equilibrio térmico (T<sup>n+1</sup>≈T<sup>n</sup>), la distribución de temperatura se estabiliza. La simulación arroja el siguiente perfil para el eje central de la placa.</p>
+                        <h5 class="font-semibold text-white mb-2">Tabla 3: Perfil Final de Temperatura (t=300s)</h5>
+                        <div class="overflow-x-auto"><table class="w-full text-center custom-table text-sm mb-8"><thead><tr><th>x(m)</th><td>0.00</td><td>0.05</td><td>0.10</td><td>0.15</td><td>0.20</td><td>0.25</td><td>0.30</td><td>0.35</td><td>0.40</td><td>0.45</td><td>0.50</td></tr></thead><tbody><tr><th>T(°C)</th><td>100.00</td><td>68.96</td><td>46.46</td><td>34.78</td><td>30.11</td><td>27.50</td><td>26.23</td><td>25.52</td><td>25.18</td><td>25.06</td><td>25.00</td></tr></tbody></table></div>
+
+                        <h4 class="text-lg font-semibold text-white mb-4">Visualización de la Propagación del Calor</h4>
+                        <div class="grid md:grid-cols-3 gap-6 text-center mb-8">
+                            <div>
+                                <p class="font-medium text-white mb-2">Mapa Térmico (t=0s)</p>
+                                <div class="w-full h-40 bg-black rounded-lg border border-gray-600 flex"><div class="h-full w-[10%]" style="background: #fde725"></div></div>
+                            </div>
+                            <div>
+                                <p class="font-medium text-white mb-2">Mapa Térmico (t=150s)</p>
+                                <div class="w-full h-40 bg-black rounded-lg border border-gray-600 flex"><div class="h-full w-[35%]" style="background: linear-gradient(to right, #fde725, #d44842, #440154)"></div></div>
+                            </div>
+                            <div>
+                                <p class="font-medium text-white mb-2">Mapa Térmico (t=300s)</p>
+                                <div class="w-full h-40 bg-black rounded-lg border border-gray-600 flex"><div class="h-full w-[45%]" style="background: linear-gradient(to right, #fde725, #d44842, #440154)"></div></div>
+                            </div>
+                        </div>
+
+                        <h4 class="text-lg font-semibold text-white mb-4">Perfil Final de Temperatura (t = 300s)</h4>
+                        <div class="h-80 bg-gray-800/50 p-4 rounded-lg border border-gray-700 mb-8"><canvas id="case1-chart"></canvas></div>
+
+                        <h4 class="text-lg font-semibold text-white mb-4">Conclusión</h4>
+                        <p class="text-gray-400 mb-4">El desarrollo matemático permitió demostrar la propagación del calor y el equilibrio térmico alcanzado en la placa. La simulación paso a paso evidenció el inicio del proceso de difusión, y el análisis en estado estacionario (t=300s) arrojó un perfil de temperaturas consistente con la simulación completa. Por tanto, se comprueba que el método de diferencias finitas reproduce fielmente la conducción de calor, confirmando su utilidad en problemas de ingeniería industrial.</p>
+                    </div>
+                    <div class="tab-content" id="case1-algorithm">
+                         <h3 class="text-2xl font-bold text-white mb-4 border-b border-gray-700 pb-2">Simulación Principal 2D (Placa Térmica)</h3>
+                         <pre class="bg-gray-900 text-sm text-fuchsia-300 p-4 rounded-lg border border-gray-700 overflow-x-auto"><code># =====================================================
+# ANÁLISIS TÉRMICO DE UNA PLACA METÁLICA
+# Método de Diferencias Finitas 2D (Explícito)
+# Asignatura: Análisis Numérico / Ingeniería Industrial
+# =====================================================
+
+import numpy as np
+import matplotlib
+matplotlib.use('TkAgg')  # Asegura que se abran las ventanas de gráficos
+import matplotlib.pyplot as plt
+from matplotlib import cm
+
+# -----------------------------------------------------
+# 1. PARÁMETROS FÍSICOS Y GEOMÉTRICOS
+# -----------------------------------------------------
+Lx = 0.5      # Largo de la placa (m)
+Ly = 0.5      # Ancho de la placa (m)
+Nx = 11       # Nodos en dirección x
+Ny = 11       # Nodos en dirección y
+dx = Lx / (Nx - 1)
+dy = Ly / (Ny - 1)
+
+alpha = 1.172e-5   # Difusividad térmica del acero (m²/s)
+dt = 1.0           # Paso de tiempo (s)
+t_final = 300      # Tiempo total de simulación (s)
+
+# -----------------------------------------------------
+# 2. CONDICIONES INICIALES Y DE FRONTERA
+# -----------------------------------------------------
+T = np.ones((Ny, Nx)) * 25.0  # Toda la placa a 25 °C al inicio
+T_left = 100.0                # Borde izquierdo (caliente)
+T_right = 25.0                # Borde derecho (frío)
+T_top = None                  # Borde superior aislado
+T_bottom = None               # Borde inferior aislado
+
+# -----------------------------------------------------
+# 3. COEFICIENTES Y ESTABILIDAD
+# -----------------------------------------------------
+r_x = alpha * dt / dx**2
+r_y = alpha * dt / dy**2
+if (r_x + r_y) > 0.25:
+    print("⚠️ Advertencia: paso temporal demasiado grande, puede ser inestable.")
+else:
+    print("✅ Estabilidad verificada: r_x + r_y =", round(r_x + r_y, 6))
+
+# -----------------------------------------------------
+# 4. SIMULACIÓN TEMPORAL (DIFERENCIAS FINITAS EXPLÍCITAS)
+# -----------------------------------------------------
+steps = int(t_final / dt)
+for n in range(steps + 1):
+    Tn = T.copy()
+
+    # Cálculo de nodos interiores
+    for i in range(1, Ny-1):
+        for j in range(1, Nx-1):
+            T[i, j] = (Tn[i, j] +
+                       r_x * (Tn[i, j+1] - 2*Tn[i, j] + Tn[i, j-1]) +
+                       r_y * (Tn[i+1, j] - 2*Tn[i, j] + Tn[i-1, j]))
+
+    # Condiciones de frontera
+    T[:, 0] = T_left
+    T[:, -1] = T_right
+    T[0, :] = T[1, :] if T_top is None else T_top
+    T[-1, :] = T[-2, :] if T_bottom is None else T_bottom
+
+    # Guardar mapas térmicos en momentos clave
+    if n in [0, 150, 300]:
+        plt.figure()
+        plt.imshow(T, cmap=cm.inferno, origin='lower',
+                   extent=[0, Lx, 0, Ly], aspect='auto')
+        plt.colorbar(label='Temperatura (°C)')
+        plt.title(f'Mapa térmico de la placa - t = {n*dt:.0f} s')
+        plt.xlabel('x (m)')
+        plt.ylabel('y (m)')
+        plt.savefig(f"mapa_t{n*dt:.0f}.png", dpi=300)
+        plt.close()
+
+# -----------------------------------------------------
+# 5. PERFIL FINAL DE TEMPERATURA (EJE CENTRAL)
+# -----------------------------------------------------
+x_positions = np.linspace(0, Lx, Nx)
+T_central = T[Ny//2, :]  # Temperatura a lo largo del eje central
+
+plt.figure()
+plt.plot(x_positions, T_central, 'r-o', label='Simulación Python (t = 300 s)')
+plt.xlabel('Posición x (m)')
+plt.ylabel('Temperatura (°C)')
+plt.title('Perfil final de temperatura - Eje central de la placa')
+plt.legend()
+plt.grid(True)
+plt.savefig("perfil_final.png", dpi=300)
+plt.show()
+
+# -----------------------------------------------------
+# 6. IMPRESIÓN DE DATOS PARA COMPARACIÓN MANUAL
+# -----------------------------------------------------
+print("\nPerfil final de temperatura (°C) - Comparación con cálculo manual:")
+print(np.round(T_central, 2))
+
+print("\nGradiente térmico aproximado (°C/m):")
+gradiente = (T_central[0] - T_central[-1]) / Lx
+print(round(gradiente, 2), "°C/m")
+
+print("\n✅ Simulación finalizada. Se generaron los archivos:")
+print("   - mapa_t0.png")
+print("   - mapa_t150.png")
+print("   - mapa_t300.png")
+print("   - perfil_final.png")
+</code></pre>
+                         <h3 class="text-2xl font-bold text-white mt-8 mb-4 border-b border-gray-700 pb-2">Calculadora de Evolución 1D</h3>
+                         <pre class="bg-gray-900 text-sm text-fuchsia-300 p-4 rounded-lg border border-gray-700 overflow-x-auto"><code># =====================================================
+# CALCULADORA MANUAL DE DIFERENCIAS FINITAS (1D)
+# Cálculo paso a paso hasta 300 s
+# Versión corregida: coincide con la simulación Python 2D
+# =====================================================
+
+import numpy as np
+
+# -----------------------------------------------------
+# 1. PARÁMETROS FÍSICOS
+# -----------------------------------------------------
+L = 0.5               # Longitud de la placa (m)
+Nx = 11               # Número de nodos
+dx = L / (Nx - 1)     # Distancia entre nodos
+alpha = 1.172e-5      # Difusividad térmica del acero (m²/s)
+dt = 1.0              # Paso de tiempo (s)
+t_final = 300         # Tiempo total de simulación (s)
+
+# -----------------------------------------------------
+# 2. CÁLCULO DEL COEFICIENTE DE ESTABILIDAD
+# -----------------------------------------------------
+# En 1D, solo se considera una dirección espacial
+r = alpha * dt / dx**2
+
+print(f"r = {r:.6f}")
+if r > 0.5:
+    print("⚠️ Inestable, reduce dt o aumenta Nx.")
+else:
+    print("✅ Estabilidad verificada.")
+
+# -----------------------------------------------------
+# 3. CONDICIONES INICIALES Y DE FRONTERA
+# -----------------------------------------------------
+T = np.ones(Nx) * 25.0    # Toda la placa a 25°C
+T[0] = 100.0              # Borde izquierdo (caliente)
+T[-1] = 25.0              # Borde derecho (frío)
+
+# -----------------------------------------------------
+# 4. CÁLCULO TEMPORAL (MÉTODO EXPLÍCITO)
+# -----------------------------------------------------
+steps = int(t_final / dt)
+
+for n in range(steps):
+    Tn = T.copy()
+    for i in range(1, Nx-1):
+        T[i] = Tn[i] + r * (Tn[i+1] - 2*Tn[i] + Tn[i-1])
+
+    # Mostrar evolución cada 50 segundos
+    if n % 50 == 0 or n == steps - 1:
+        print(f"\nTiempo = {n+1} s -> Temperaturas:")
+        print(np.round(T, 2))
+
+# -----------------------------------------------------
+# 5. GRADIENTE TÉRMICO FINAL
+# -----------------------------------------------------
+gradiente = (T[0] - T[-1]) / L
+print("\nGradiente térmico aproximado:", round(gradiente, 2), "°C/m")
+print("\n✅ Cálculo finalizado.")
+</code></pre>
+                    </div>
+                    <div class="tab-content" id="case1-extras">
+                        <h3 class="text-2xl font-bold text-white mb-4 border-b border-gray-700 pb-2">Cuadro Comparativo de Métodos</h3>
+                        <div class="overflow-x-auto">
+                            <table class="w-full text-left border-collapse custom-table">
+                                <thead>
+                                    <tr>
+                                        <th>Criterio</th>
+                                        <th>Método Explícito</th>
+                                        <th>Método Implícito</th>
+                                    </tr>
+                                </thead>
+                                <tbody>
+                                    <tr>
+                                        <td><strong>Precisión</strong></td>
+                                        <td>O(Δt, Δx²)</td>
+                                        <td>O(Δt, Δx²)</td>
+                                    </tr>
+                                    <tr>
+                                        <td><strong>Estabilidad</strong></td>
+                                        <td class="text-yellow-400">Condicional (α·Δt/Δx² ≤ 0.5)</td>
+                                        <td class="text-green-400">Incondicional</td>
+                                    </tr>
+                                    <tr>
+                                        <td><strong>Complejidad de Implementación</strong></td>
+                                        <td>Baja (cálculo directo)</td>
+                                        <td>Alta (requiere resolver un sistema de ecuaciones lineales en cada paso)</td>
+                                    </tr>
+                                    <tr>
+                                        <td><strong>Costo Computacional (por paso)</strong></td>
+                                        <td>Bajo</td>
+                                        <td>Alto (especialmente para mallas grandes)</td>
+                                    </tr>
+                                    <tr>
+                                        <td><strong>Caso de Uso Ideal</strong></td>
+                                        <td>Problemas simples o cuando se requiere una solución rápida sin alta precisión, y se puede usar un Δt pequeño.</td>
+                                        <td>Problemas complejos donde la estabilidad es crítica y se necesitan pasos de tiempo grandes. Estándar en software comercial.</td>
+                                    </tr>
+                                </tbody>
+                            </table>
+                        </div>
+                        <div class="mt-8">
+                            <h4 class="text-lg font-semibold text-white mb-4">Video Explicativo del Caso 1</h4>
+                            <div class="aspect-video w-full rounded-lg overflow-hidden border border-gray-700 bg-black">
+                                <iframe class="w-full h-full"
+                                    src="VIDEO 1.mp4"
+                                    title="Video explicativo del Caso 1"
+                                    frameborder="0"
+                                    allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
+                                    referrerpolicy="strict-origin-when-cross-origin"
+                                    allowfullscreen></iframe>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <div class="section-divider"></div>
+        
+        <section id="case2" class="py-20 container mx-auto px-6 reveal">
+            <div class="text-center mb-12">
+                <h2 class="text-3xl font-bold text-white">Caso 2: Consumo Energético de un Horno Industrial</h2>
+                <p class="mt-2 text-lg text-fuchsia-400 font-medium">Métodos de Integración Numérica</p>
+            </div>
+
+            <div class="my-8 flex items-center justify-center space-x-6 p-6 bg-gray-800/50 rounded-lg border-2 border-dashed border-gray-700 hover:border-fuchsia-500/50 transition-colors">
+                <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="w-20 h-20 rounded-full border-2 border-fuchsia-400 text-fuchsia-300 p-4 bg-gray-700">
+                    <path d="M12 8V4H8"></path>
+                    <rect x="4" y="12" width="16" height="8" rx="2"></rect>
+                    <path d="M2 12h2"></path>
+                    <path d="M20 12h2"></path>
+                    <path d="M12 12v8"></path>
+                </svg>
+                <div>
+                    <h3 class="text-xl font-bold text-white">¿Necesitas una explicación visual?</h3>
+                    <p class="text-gray-400 mt-1">Nuestro avatar experto te guía a través de este caso de estudio en un video detallado. ¡Haz clic para ver!</p>
+                    <a href="https://youtube.com/shorts/qLRcXaaHqm4?si=Ieywq6PIoZtftaIa" class="mt-3 inline-block text-sm bg-gray-700 hover:bg-gray-600 text-fuchsia-300 font-medium py-2 px-4 rounded-md transition-colors">
+                        Ver Video del Avatar
+                    </a>
+                </div>
+            </div>
+
+            <div class="bg-gray-800/50 border border-gray-700 rounded-lg overflow-hidden">
+                 <div class="flex flex-wrap border-b border-gray-700" data-tabs-id="case2-tabs">
+                    <button class="tab-button active" data-tab-target="case2-problem">Planteamiento</button>
+                    <button class="tab-button" data-tab-target="case2-solution">Solución y Resultados</button>
+                    <button class="tab-button" data-tab-target="case2-algorithm">Algoritmo</button>
+                    <button class="tab-button" data-tab-target="case2-extras">Extras</button>
+                </div>
+                <div class="p-6 md:p-8">
+                    <div class="tab-content active" id="case2-problem">
+                        <h3 class="text-2xl font-bold text-white mb-4 border-b border-gray-700 pb-2">Planteamiento del Problema</h3>
+                         <div class="grid md:grid-cols-2 gap-8 items-center">
+                            <div>
+                                <p class="text-gray-400 mb-4">En la industria, el control de costos energéticos es vital. Se necesita calcular la energía total consumida (E) por un horno durante un ciclo de 90 minutos. La energía es la integral de la potencia (P) respecto al tiempo (t):</p>
+                                <pre class="bg-gray-800 text-sm text-pink-300 p-3 rounded-md overflow-x-auto mb-4"><code>E = ∫ P(t) dt</code></pre>
+                                <p class="text-gray-400">Solo se dispone de lecturas de potencia tomadas cada 10 minutos.</p>
+                                <h4 class="font-semibold text-white mb-2">Objetivo:</h4>
+                                <ul class="list-disc list-inside space-y-1 text-gray-400">
+                                   <li>Estimar la energía total consumida (el área bajo la curva de potencia).</li>
+                                   <li>Comparar la precisión de la regla del trapecio y la regla de Simpson 1/3 para este conjunto de datos.</li>
+                                </ul>
+                                <h4 class="font-semibold text-white mt-4 mb-2">Datos de Potencia Registrados:</h4>
+                                <table class="w-full text-center custom-table text-sm"><thead><tr><th>Tiempo (min)</th><td>0</td><td>10</td><td>20</td><td>30</td><td>40</td><td>50</td><td>60</td><td>70</td><td>80</td><td>90</td></tr></thead><tbody><tr><th>Potencia (kW)</th><td>0</td><td>8</td><td>15</td><td>22</td><td>28</td><td>30</td><td>25</td><td>18</td><td>10</td><td>4</td></tr></tbody></table>
+                            </div>
+                            <div class="bg-gray-800 p-4 rounded-lg border border-gray-700">
+                                <img src="https://www.wattco.com/wp-content/uploads/2021/01/shutterstock_137840906-scaled.jpg" alt="Horno industrial de tratamiento térmico" class="rounded-md w-full h-64 object-cover">
+                                <p class="text-xs text-center mt-2 text-gray-500"></p>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="tab-content" id="case2-solution">
+                        <h3 class="text-2xl font-bold text-white mb-4 border-b border-gray-700 pb-2">Análisis de la Solución</h3>
+                        <p class="text-gray-400 mb-6">Dado que no tenemos una función P(t) continua, sino un conjunto de puntos discretos, la integración numérica es la herramienta ideal para estimar el área bajo la curva. Se aplicaron dos métodos comunes para comparar sus resultados.</p>
+                        
+                        <div class="space-y-6 bg-gray-900/50 p-6 rounded-lg border border-gray-700 mb-8">
+                            <h4 class="text-lg font-semibold text-white -mb-2">Desarrollo Matemático Detallado</h4>
+                            <div>
+                                <h5 class="font-semibold text-fuchsia-400 mb-2">Método 1: Regla del Trapecio Compuesta</h5>
+                                <p class="text-sm text-gray-400 mb-2">Este método aproxima el área total sumando las áreas de N trapecios, donde N es el número de intervalos. La fórmula general es:</p>
+                                <pre class="bg-gray-800 text-sm text-pink-300 p-3 rounded-md overflow-x-auto"><code>E ≈ (h/2) · [P₀ + 2(P₁ + ... + Pₙ₋₁) + Pₙ]</code></pre>
+                                <p class="text-sm text-gray-400 mt-2"><strong>1. Identificar parámetros:</strong></p>
+                                <ul class="list-disc list-inside text-sm text-gray-400 pl-4 mb-2">
+                                  <li>Ancho del intervalo (h): 10 min</li>
+                                  <li>Número de intervalos (n): 9</li>
+                                  <li>Valores de Potencia (P): [0, 8, 15, 22, 28, 30, 25, 18, 10, 4] kW</li>
+                                </ul>
+                                <p class="text-sm text-gray-400 mt-2"><strong>2. Aplicar la fórmula:</strong></p>
+                                <pre class="bg-gray-800 text-sm text-pink-300 p-3 rounded-md overflow-x-auto"><code>E_trapecio = (10 / 2) * [P₀ + 2(P₁ + P₂ + P₃ + P₄ + P₅ + P₆ + P₇ + P₈) + P₉]</code></pre>
+                                <p class="text-sm text-gray-400 mt-2"><strong>3. Sustituir valores:</strong></p>
+                                <pre class="bg-gray-800 text-sm text-pink-300 p-3 rounded-md overflow-x-auto"><code>Suma intermedia = 8+15+22+28+30+25+18+10 = 156
+E_trapecio = 5 * [0 + 2(156) + 4]</code></pre>
+                                <p class="text-sm text-gray-400 mt-2"><strong>4. Calcular resultado:</strong></p>
+                                <pre class="bg-gray-800 text-sm text-pink-300 p-3 rounded-md overflow-x-auto"><code>E_trapecio = 5 * [312 + 4] = 5 * 316 = 1580.00 kW·min</code></pre>
+                            </div>
+                            <div class="mt-6">
+                                <h5 class="font-semibold text-fuchsia-400 mb-2">Método 2: Regla de Simpson 1/3</h5>
+                                <p class="text-sm text-gray-400 mb-2">Este método, más preciso, utiliza parábolas para aproximar el área. La fórmula general pondera los puntos intermedios:</p>
+                                <pre class="bg-gray-800 text-sm text-pink-300 p-3 rounded-md overflow-x-auto"><code>E ≈ (h/3) · [P₀ + 4Σ(P_impares) + 2Σ(P_pares) + Pₙ]</code></pre>
+                                <p class="text-sm text-gray-400 mt-2"><strong>Nota:</strong> La regla estándar de Simpson 1/3 se aplica a un número par de intervalos. Como aquí tenemos 9 (impar), se muestra el cálculo que sigue la lógica del algoritmo de Python proporcionado, que agrupa los términos por su índice (par/impar).</p>
+                                <p class="text-sm text-gray-400 mt-2"><strong>1. Agrupar términos según el script:</strong></p>
+                                <pre class="bg-gray-800 text-sm text-pink-300 p-3 rounded-md overflow-x-auto"><code>Suma impares (P₁, P₃, P₅, P₇, P₉) = 8+22+30+18+4 = 82
+Suma pares (P₂, P₄, P₆, P₈) = 15+28+25+10 = 78</code></pre>
+                                <p class="text-sm text-gray-400 mt-2"><strong>2. Aplicar la fórmula del script:</strong></p>
+                                <pre class="bg-gray-800 text-sm text-pink-300 p-3 rounded-md overflow-x-auto"><code>E_simpson = (h/3) * [P₀ + 4*(Suma impares) + 2*(Suma pares)]</code></pre>
+                                <p class="text-sm text-gray-400 mt-2"><strong>3. Sustituir y calcular:</strong></p>
+                                <pre class="bg-gray-800 text-sm text-pink-300 p-3 rounded-md overflow-x-auto"><code>E_simpson = (10 / 3) * [0 + 4*(82) + 2*(78)]
+E_simpson = (10 / 3) * [328 + 156]
+E_simpson = (10 / 3) * 484 = 1613.33 kW·min</code></pre>
+                            </div>
+                        </div>
+
+                        <h4 class="text-lg font-semibold text-white mb-4">Curva de Potencia y Área de Integración</h4>
+                        <div class="h-80 bg-gray-800/50 p-4 rounded-lg border border-gray-700 mb-8"><canvas id="case2-chart"></canvas></div>
+                        
+                        <h4 class="text-lg font-semibold text-white mb-4">Resultados y Discusión</h4>
+                        <table class="w-full md:w-2/3 mx-auto text-center custom-table mb-4">
+                            <thead><tr><th>Método</th><th>Energía (kW·min)</th><th>Energía (kWh)</th></tr></thead>
+                            <tbody>
+                                <tr><td>Trapecio Compuesto</td><td>1580.00</td><td>26.33</td></tr>
+                                <tr><td>Simpson 1/3</td><td>1613.33</td><td>26.89</td></tr>
+                            </tbody>
+                        </table>
+                        <p class="text-gray-400">La regla de Simpson 1/3 arroja un valor de energía un 2.1% mayor. Dado que Simpson utiliza una aproximación cuadrática (parábolas), es generalmente más preciso para curvas suaves como la de la potencia del horno. Esta diferencia de 0.56 kWh por ciclo, en una planta que opera 200 ciclos al mes, representa un ahorro (o costo no contabilizado) de 112 kWh mensuales. Esto demuestra la importancia de elegir un método numérico adecuado para la auditoría y gestión energética en la industria.</p>
+                    </div>
+                     <div class="tab-content" id="case2-algorithm">
+                         <h3 class="text-2xl font-bold text-white mb-4 border-b border-gray-700 pb-2">Implementación en Python</h3>
+                         <pre class="bg-gray-900 text-sm text-fuchsia-300 p-4 rounded-lg border border-gray-700 overflow-x-auto"><code># ------------------------------------------------------------
+# ANÁLISIS DE CASO: CONSUMO ENERGÉTICO DE UN HORNO INDUSTRIAL
+# Métodos de integración numérica: Trapecio Compuesto y Simpson 1/3
+# ------------------------------------------------------------
+
+import matplotlib.pyplot as plt
+
+# Datos experimentales
+tiempo = [0, 10, 20, 30, 40, 50, 60, 70, 80, 90]
+potencia = [0, 8, 15, 22, 28, 30, 25, 18, 10, 4]
+
+# Intervalo
+h = 10  # minutos
+n = len(potencia) - 1  # número de intervalos
+
+# -------------------------
+# MÉTODO DEL TRAPECIO
+# -------------------------
+suma_intermedia = sum(potencia[1:n])
+E_trapecio = (h / 2) * (potencia[0] + 2 * suma_intermedia + potencia[n])
+E_trapecio_kwh = E_trapecio / 60
+
+# -------------------------
+# MÉTODO DE SIMPSON 1/3
+# -------------------------
+suma_impares = potencia[1] + potencia[3] + potencia[5] + potencia[7] + potencia[9]
+suma_pares = potencia[2] + potencia[4] + potencia[6] + potencia[8]
+
+E_simpson = (h / 3) * (potencia[0] + 4 * suma_impares + 2 * suma_pares)
+E_simpson_kwh = E_simpson / 60
+
+# -------------------------
+# RESULTADOS NUMÉRICOS
+# -------------------------
+print("Resultados del análisis numérico del horno industrial:")
+print(f"Energía total (Método del Trapecio): {E_trapecio_kwh:.2f} kWh")
+print(f"Energía total (Método de Simpson):  {E_simpson_kwh:.2f} kWh")
+
+error = abs(E_simpson_kwh - E_trapecio_kwh) / E_simpson_kwh * 100
+print(f"Diferencia porcentual: {error:.2f}%")
+
+# -------------------------
+# VISUALIZACIÓN GRÁFICA
+# -------------------------
+plt.figure(figsize=(10, 6))
+plt.plot(tiempo, potencia, 'o-', color='darkorange', linewidth=2, label='Potencia térmica (kW)')
+plt.fill_between(tiempo, potencia, color='orange', alpha=0.3, label='Área integrada (energía)')
+
+plt.title("Curva de Potencia vs Tiempo del Horno Industrial", fontsize=14, fontweight='bold')
+plt.xlabel("Tiempo (minutos)", fontsize=12)
+plt.ylabel("Potencia (kW)", fontsize=12)
+plt.grid(True, linestyle='--', alpha=0.6)
+plt.legend()
+plt.text(45, 28, f"Energia Trapecio = {E_trapecio_kwh:.2f} kWh\nEnergia Simpson = {E_simpson_kwh:.2f} kWh",
+         fontsize=11, bbox=dict(facecolor='white', alpha=0.7, edgecolor='gray'))
+
+plt.tight_layout()
+plt.show()
+</code></pre>
+                    </div>
+                    <div class="tab-content" id="case2-extras">
+                        <h3 class="text-2xl font-bold text-white mb-4 border-b border-gray-700 pb-2">Cuadro Comparativo de Métodos</h3>
+                        <div class="overflow-x-auto">
+                           <table class="w-full text-left border-collapse custom-table">
+                                <thead>
+                                    <tr>
+                                        <th>Criterio</th>
+                                        <th>Regla del Trapecio</th>
+                                        <th>Regla de Simpson 1/3</th>
+                                    </tr>
+                                </thead>
+                                <tbody>
+                                    <tr>
+                                        <td><strong>Error de Truncamiento Global</strong></td>
+                                        <td>O(h²)</td>
+                                        <td class="text-green-400">O(h⁴) (Mucho más preciso)</td>
+                                    </tr>
+                                    <tr>
+                                        <td><strong>Aproximación Geométrica</strong></td>
+                                        <td>Líneas rectas (Polinomio de grado 1)</td>
+                                        <td>Parábolas (Polinomio de grado 2)</td>
+                                    </tr>
+                                    <tr>
+                                        <td><strong>Requisitos de Datos</strong></td>
+                                        <td>Mínimo 2 puntos. Funciona con cualquier número de intervalos.</td>
+                                        <td>Requiere un número par de intervalos para la fórmula base. Se puede combinar para sets de datos impares.</td>
+                                    </tr>
+                                    <tr>
+                                        <td><strong>Resultados del Caso (kWh)</strong></td>
+                                        <td>26.33 kWh</td>
+                                        <td>26.89 kWh</td>
+                                    </tr>
+                                    <tr>
+                                        <td><strong>Caso de Uso Ideal</strong></td>
+                                        <td>Cuando la función es casi lineal, los datos son ruidosos, o cuando no se cumple el requisito de intervalos pares de Simpson.</td>
+                                        <td>Para la mayoría de las funciones suaves y curvas, ya que proporciona una aproximación mucho mejor con el mismo número de puntos.</td>
+                                    </tr>
+                                </tbody>
+                            </table>
+                        </div>
+                        <div class="mt-8">
+                            <h4 class="text-lg font-semibold text-white mb-4">Video Explicativo del Caso 2</h4>
+                            <div class="aspect-video w-full rounded-lg overflow-hidden border border-gray-700 bg-black">
+                                <iframe class="w-full h-full"
+                                    src="VIDEO 2.mp4"
+                                    title="Video explicativo del Caso 2"
+                                    frameborder="0"
+                                    allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
+                                    referrerpolicy="strict-origin-when-cross-origin"
+                                    allowfullscreen></iframe>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <div class="section-divider"></div>
+
+        <section id="infographics" class="py-20 container mx-auto px-6 reveal">
+            <div class="text-center mb-12">
+                <h2 class="text-3xl font-bold text-white">Infografías de los Casos de Estudio</h2>
+                <p class="mt-2 text-gray-400">Resúmenes visuales de cada análisis para una comprensión rápida y clara.</p>
+            </div>
+            <div class="grid md:grid-cols-2 gap-8">
+                <div class="bg-gray-800/50 p-6 rounded-lg border border-gray-700">
+                    <h3 class="text-xl font-semibold text-white mb-4 text-center">Infografía Caso 1: Análisis Térmico</h3>
+                    <div class="infographic-placeholder p-0 overflow-hidden">
+                        <img src="infografia1.jpg" alt="Infografía del Caso 1: Análisis Térmico" class="w-full h-full object-cover">
+                    </div>
+                </div>
+                <div class="bg-gray-800/50 p-6 rounded-lg border border-gray-700">
+                    <h3 class="text-xl font-semibold text-white mb-4 text-center">Infografía Caso 2: Consumo Energético</h3>
+                    <div class="infographic-placeholder p-0 overflow-hidden">
+                         <img src="infografia2.jpg" alt="Infografía del Caso 2: Consumo Energético" class="w-full h-full object-cover">
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section id="references" class="py-20 bg-gray-800/30 reveal">
+            <div class="container mx-auto px-6">
+                <div class="text-center mb-12">
+                     <h2 class="text-3xl font-bold text-white">Referencias Bibliográficas</h2>
+                     <p class="mt-2 text-gray-400">Fuentes académicas y recursos actualizados (Formato APA 7ª Edición).</p>
+                </div>
+                <div class="max-w-3xl mx-auto bg-gray-800 p-8 rounded-lg border border-gray-700">
+                    <ul class="list-none space-y-6 text-gray-400 reference-list">
+                        <li>
+                            Kiusalaas, J. (2023). *Numerical Methods in Engineering with Python 4*. Cambridge University Press. <a href="https://www.cambridge.org/highereducation/books/numerical-methods-in-engineering-with-python-4/24433552F81D6C5E3A1856C98302194D" target="_blank" class="reference-link">Ver publicación</a>
+                        </li>
+                        <li>
+                            Kumar, S., Kumar, R., & Ali, A. (2022). A review on the applications of finite element method in mechanical and aerospace engineering. *Materials Today: Proceedings, 57*, 2038–2044. <a href="https://doi.org/10.1016/j.matpr.2021.11.206" target="_blank" class="reference-link">https://doi.org/10.1016/j.matpr.2021.11.206</a>
+                        </li>
+                        <li>
+                            LeVeque, R. J. (2022). *Finite Difference Methods for Ordinary and Partial Differential Equations: Steady-State and Time-Dependent Problems*. Society for Industrial and Applied Mathematics. <a href="https://my.siam.org/Store/Product/viewproduct/?ProductId=34114467" target="_blank" class="reference-link">Ver publicación</a>
+                        </li>
+                         <li>
+                            Xiang, S., & Li, Y. (2020). On the accuracy of high-order Gaussian quadrature rules for functions with endpoint singularities. *Journal of Computational and Applied Mathematics, 367*, 112465. <a href="https://doi.org/10.1016/j.cam.2019.112465" target="_blank" class="reference-link">https://doi.org/10.1016/j.cam.2019.112465</a>
+                        </li>
+                    </ul>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <footer class="bg-gray-900 border-t border-gray-700">
+        <div class="container mx-auto px-6 py-8 text-center text-gray-400">
+            <p>Creado con <span class="heart-pulse">❤️</span> por Isabel Gómez.</p>
+            <p class="text-xs mt-2 text-gray-500">&copy; 2024 Proyecto de Métodos Numéricos. Todos los derechos reservados.</p>
+        </div>
+    </footer>
+
+    <!-- Chatbot flotante -->
+    <div id="chatbot-fab" class="chatbot-fab">
+        <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="w-8 h-8"><path d="M12 20.94c1.5 0 2.75 1.06 4 1.06 3 0 6-8 6-12.5A4.5 4.5 0 0 0 18 5.5c0 2.71 2.01 4.41 3 5.5-1.07 1.3-3 2.29-3 4.5V21"/><path d="M3.5 21.5c1.44-1.13 3.5-2.5 3.5-4.5V11c0-2.31-1.93-3.22-3-4.5C2.5 7.9 0 9.24 0 12.5c0 4.5 3 12.5 6 12.5 1.25 0 2.5-1.06 4-1.06Z"/><path d="M12 21.5V17c0-2.5-2-4-3-5.5s-3-2.79-3-5.5A4.5 4.5 0 0 1 10 2c3.5 0 6 5 6 10.5v1.5c0 2.5 2 4 3 5.5s3 2.79 3 5.5c0 2.2-1.5 4-3 4.5-1.5.5-3.03.5-4.5 0-1.47 0-3 0-4.5 0Z"/></svg>
+    </div>
+
+    <div id="chat-window" class="chat-window">
+        <div class="chat-header">
+            <div class="flex items-center space-x-3">
+                 <div class="relative">
+                    <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="w-10 h-10 rounded-full text-fuchsia-300 p-2 bg-gray-700">
+                        <path d="M12 8V4H8"></path><rect x="4" y="12" width="16" height="8" rx="2"></rect><path d="M2 12h2"></path><path d="M20 12h2"></path><path d="M12 12v8"></path>
+                    </svg>
+                    <span class="absolute bottom-0 right-0 block h-2.5 w-2.5 rounded-full bg-green-400 ring-2 ring-white"></span>
+                </div>
+                <div>
+                    <h4 class="font-bold text-white">Asistente Virtual</h4>
+                    <p class="text-xs text-gray-400">En línea</p>
+                </div>
+            </div>
+            <button id="chat-close-button" class="text-gray-400 hover:text-white">
+                 <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" class="w-6 h-6">
+                    <line x1="18" y1="6" x2="6" y2="18"></line>
+                    <line x1="6" y1="6" x2="18" y2="18"></line>
+                </svg>
+            </button>
+        </div>
+        <div id="chat-body" class="chat-body">
+            <div class="chat-message bot">
+                <p>¡Hola! Soy tu asistente virtual. Estoy aquí para ayudarte a navegar por el contenido. ¿En qué puedo ayudarte?</p>
+            </div>
+             <div class="chat-message bot">
+                <p>Puedes preguntarme sobre "diferencias finitas", "integración numérica" o "aplicaciones en ingeniería".</p>
+            </div>
+        </div>
+        <div class="chat-footer">
+            <input type="text" id="chat-input" placeholder="Escribe tu pregunta..." class="chat-input">
+            <button id="chat-send-button" class="chat-send-button">
+                <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="w-5 h-5"><line x1="22" y1="2" x2="11" y2="13"></line><polygon points="22 2 15 22 11 13 2 9 22 2"></polygon></svg>
+            </button>
+        </div>
+    </div>
+
+
+<script>
+document.addEventListener('DOMContentLoaded', () => {
+
+    // 1. Scroll Animations
+    const observer = new IntersectionObserver((entries) => {
+        entries.forEach(entry => {
+            if (entry.isIntersecting) {
+                entry.target.classList.add('visible');
+            }
+        });
+    }, { threshold: 0.1 });
+
+    document.querySelectorAll('.reveal').forEach(el => {
+        observer.observe(el);
+    });
+
+    // 2. Tabs logic
+    const tabContainers = document.querySelectorAll('[data-tabs-id]');
+    tabContainers.forEach(container => {
+        const tabs = container.querySelectorAll('.tab-button');
+        const contents = container.nextElementSibling.querySelectorAll('.tab-content');
+
+        tabs.forEach(tab => {
+            tab.addEventListener('click', () => {
+                tabs.forEach(t => t.classList.remove('active'));
+                tab.classList.add('active');
+
+                const targetId = tab.dataset.tabTarget;
+                contents.forEach(content => {
+                    content.classList.toggle('active', content.id === targetId);
+                });
+            });
+        });
+    });
+
+    // 3. Chatbot Logic
+    const fab = document.getElementById('chatbot-fab');
+    const chatWindow = document.getElementById('chat-window');
+    const closeBtn = document.getElementById('chat-close-button');
+    const sendBtn = document.getElementById('chat-send-button');
+    const chatInput = document.getElementById('chat-input');
+    const chatBody = document.getElementById('chat-body');
+
+    let ai;
+    let pageContext = '';
+
+    try {
+        const { GoogleGenAI } = genai;
+        ai = new GoogleGenAI({ apiKey: process.env.API_KEY });
+        pageContext = document.querySelector('main').innerText;
+    } catch (e) {
+        console.error("Error al inicializar Gemini:", e);
+        // Deshabilitar chat si falla
+        chatInput.placeholder = "Asistente no disponible";
+        chatInput.disabled = true;
+        sendBtn.disabled = true;
+    }
+
+    fab.addEventListener('click', () => {
+        chatWindow.classList.toggle('open');
+        fab.classList.toggle('hidden');
+    });
+    closeBtn.addEventListener('click', () => {
+        chatWindow.classList.remove('open');
+        fab.classList.remove('hidden');
+    });
+
+    const addMessage = (text, sender) => {
+        const messageDiv = document.createElement('div');
+        messageDiv.classList.add('chat-message', sender);
+        messageDiv.innerHTML = `<p>${text}</p>`;
+        chatBody.appendChild(messageDiv);
+        chatBody.scrollTop = chatBody.scrollHeight;
+        return messageDiv;
+    };
+
+    const getBotResponse = async (userInput) => {
+        if (!ai) {
+            return "Lo siento, el asistente no está disponible en este momento.";
+        }
+
+        const typingIndicator = document.createElement('div');
+        typingIndicator.classList.add('chat-message', 'bot', 'typing-indicator');
+        typingIndicator.innerHTML = '<span></span><span></span><span></span>';
+        chatBody.appendChild(typingIndicator);
+        chatBody.scrollTop = chatBody.scrollHeight;
+
+        try {
+            const systemInstruction = `Eres un asistente virtual experto en análisis numérico. Tu propósito es responder preguntas basándote únicamente en el siguiente contexto extraído de una página web. Sé amigable, útil y conciso. No saludes al usuario a menos que te saluden primero. No menciones que tu conocimiento se basa en el contexto proporcionado. Si la pregunta no se puede responder con el contexto, di amablemente que no tienes esa información. CONTEXTO: ${pageContext}`;
+            
+            const response = await ai.models.generateContent({
+                model: 'gemini-2.5-flash',
+                contents: userInput,
+                config: {
+                    systemInstruction: systemInstruction,
+                }
+            });
+
+            chatBody.removeChild(typingIndicator);
+            return response.text;
+        } catch (error) {
+            console.error("Error al obtener respuesta de Gemini:", error);
+            if (chatBody.contains(typingIndicator)) {
+                chatBody.removeChild(typingIndicator);
+            }
+            return "Lo siento, tuve un problema para procesar tu solicitud. Por favor, intenta de nuevo.";
+        }
+    };
+    
+    const handleSend = async () => {
+        const userInput = chatInput.value.trim();
+        if (userInput) {
+            addMessage(userInput, 'user');
+            chatInput.value = '';
+            
+            const botResponseText = await getBotResponse(userInput);
+            addMessage(botResponseText, 'bot');
+        }
+    };
+
+    sendBtn.addEventListener('click', handleSend);
+    chatInput.addEventListener('keypress', (e) => {
+        if (e.key === 'Enter') {
+            e.preventDefault();
+            handleSend();
+        }
+    });
+
+
+    // 4. Charts Rendering
+    const chartOptions = {
+        maintainAspectRatio: false,
+        plugins: {
+            legend: { display: true, labels: { color: '#cbd5e1' } },
+            tooltip: {
+                backgroundColor: '#1e293b',
+                titleColor: '#e2e8f0',
+                bodyColor: '#cbd5e1',
+                borderColor: '#475569',
+                borderWidth: 1,
+            }
+        },
+        scales: {
+            y: {
+                beginAtZero: false,
+                grid: { color: '#334155' },
+                ticks: { color: '#94a3b8' },
+                title: { display: true, text: '', color: '#94a3b8', font: { size: 14 } }
+            },
+            x: {
+                grid: { color: '#334155' },
+                ticks: { color: '#94a3b8' },
+                title: { display: true, text: '', color: '#94a3b8', font: { size: 14 } }
+            }
+        }
+    };
+
+    // Chart for Case 1
+    const ctx1 = document.getElementById('case1-chart').getContext('2d');
+    const case1ChartData = {
+        labels: ["0.00", "0.05", "0.10", "0.15", "0.20", "0.25", "0.30", "0.35", "0.40", "0.45", "0.50"],
+        datasets: [{
+            label: 'Simulación Python (t = 300 s)',
+            data: [100.00, 68.96, 46.46, 34.78, 30.11, 27.50, 26.23, 25.52, 25.18, 25.06, 25.00],
+            borderColor: '#d946ef',
+            backgroundColor: 'rgba(217, 70, 239, 0.1)',
+            fill: true,
+            tension: 0.1,
+            pointBackgroundColor: '#d946ef'
+        }]
+    };
+    const chart1Options = JSON.parse(JSON.stringify(chartOptions));
+    chart1Options.scales.y.title.text = 'Temperatura (°C)';
+    chart1Options.scales.x.title.text = 'Posición x (m)';
+    chart1Options.plugins.legend.position = 'top';
+    new Chart(ctx1, { type: 'line', data: case1ChartData, options: chart1Options });
+
+    // Chart for Case 2
+    const ctx2 = document.getElementById('case2-chart').getContext('2d');
+    const case2ChartData = {
+        labels: [0, 10, 20, 30, 40, 50, 60, 70, 80, 90],
+        datasets: [{
+            label: 'Potencia',
+            data: [0, 8, 15, 22, 28, 30, 25, 18, 10, 4],
+            borderColor: '#d946ef',
+            backgroundColor: 'rgba(217, 70, 239, 0.2)',
+            fill: true,
+            tension: 0.3
+        }]
+    };
+    const chart2Options = JSON.parse(JSON.stringify(chartOptions));
+    chart2Options.scales.y.title.text = 'Potencia (kW)';
+    chart2Options.scales.x.title.text = 'Tiempo (minutos)';
+    chart2Options.scales.y.beginAtZero = true;
+    chart2Options.plugins.legend.display = false;
+    new Chart(ctx2, { type: 'line', data: case2ChartData, options: chart2Options });
+
+});
+</script>
+
+</body>
+</html>

@@ -1,0 +1,397 @@
+/*
+  Análisis Numérico Interactivo - Custom Stylesheet
+  Version: 2.1
+  Description: Estilos personalizados que complementan Tailwind CSS para una experiencia visual cohesiva y atractiva.
+*/
+
+/* ---------------------------------- */
+/* :root - Variables Globales         */
+/* ---------------------------------- */
+:root {
+  --color-primary: #d946ef; /* fuchsia-500 */
+  --color-primary-dark: #a855f7; /* violet-500 */
+  --color-primary-light: rgba(217, 70, 239, 0.1);
+
+  --color-background: #1a182a;
+  --color-background-secondary: #1e1b2e;
+  --color-surface: #2a273c;
+  --color-surface-light: #393456;
+  --color-surface-dark: #1e293b;
+  --color-surface-darker: #28374d;
+
+  --color-border: #4a4568;
+  --color-border-light: #334155;
+  --color-border-dark: #475569;
+
+  --color-text-primary: #f8fafc;
+  --color-text-secondary: #cbd5e1;
+  --color-text-muted: #94a3b8;
+  --color-green-accent: #34d399;
+  --color-yellow-accent: #fbbf24;
+
+  --font-primary: 'Inter', sans-serif;
+}
+
+
+/* ---------------------------------- */
+/* 1. Estilos Base y Tipografía       */
+/* ---------------------------------- */
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap');
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  font-family: var(--font-primary);
+  background-color: var(--color-background);
+  color: var(--color-text-secondary);
+  background-image: radial-gradient(var(--color-surface-light) 0.5px, transparent 0.5px);
+  background-size: 15px 15px;
+}
+
+
+/* ---------------------------------- */
+/* 2. Layout y Utilidades             */
+/* ---------------------------------- */
+
+/* Utilidad para la rejilla de fondo del Hero */
+.bg-grid-gray-800 {
+  background-image: linear-gradient(var(--color-surface) 1px, transparent 1px), linear-gradient(to right, var(--color-surface) 1px, var(--color-background-secondary) 1px);
+  background-size: 2rem 2rem;
+}
+
+/* Divisor de secciones decorativo */
+.section-divider {
+    height: 1px;
+    background: linear-gradient(to right, transparent, var(--color-border), transparent);
+    margin: 2rem 0;
+}
+
+
+/* ---------------------------------- */
+/* 3. Componentes Personalizados      */
+/* ---------------------------------- */
+
+/* --- Pestañas (Tabs) --- */
+.tab-button {
+  flex-grow: 1;
+  padding: 0.75rem 1rem;
+  font-weight: 500;
+  font-size: 0.875rem;
+  color: var(--color-text-muted);
+  background-color: transparent;
+  border: none;
+  cursor: pointer;
+  transition: all 0.2s ease-in-out;
+  border-bottom: 3px solid transparent;
+}
+
+.tab-button:hover {
+  background-color: rgba(113, 113, 122, 0.1); /* gray-500/10 */
+  color: var(--color-text-primary);
+}
+
+.tab-button.active {
+  color: var(--color-primary);
+  background-color: var(--color-background-secondary);
+  border-bottom-color: var(--color-primary);
+}
+
+.tab-content {
+  display: none;
+  animation: fadeIn 0.5s ease-in-out;
+}
+
+.tab-content.active {
+  display: block;
+}
+
+
+/* --- Tablas (Tables) --- */
+.custom-table {
+    border-collapse: separate;
+    border-spacing: 0;
+    width: 100%;
+    border: 1px solid var(--color-border);
+    border-radius: 8px;
+    overflow: hidden;
+    box-shadow: 0 4px 10px rgba(0,0,0,0.1);
+}
+
+.custom-table th,
+.custom-table td {
+    padding: 12px 15px;
+    text-align: left;
+    border-bottom: 1px solid var(--color-border);
+}
+
+.custom-table th {
+    background-color: var(--color-surface);
+    color: var(--color-text-primary);
+    font-weight: 600;
+    border-bottom-width: 2px;
+}
+
+.custom-table tbody tr {
+    background-color: var(--color-background-secondary);
+    transition: background-color 0.2s ease;
+}
+
+.custom-table tbody tr:hover {
+    background-color: var(--color-surface);
+}
+
+.custom-table tbody tr:last-child td {
+    border-bottom: none;
+}
+
+.custom-table td strong {
+    color: var(--color-text-primary);
+}
+
+.text-green-400 { color: var(--color-green-accent); }
+.text-yellow-400 { color: var(--color-yellow-accent); }
+
+
+/* --- Infografías --- */
+.infographic-placeholder {
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    background-color: var(--color-surface-darker);
+    border: 2px dashed var(--color-border-dark);
+    border-radius: 0.5rem;
+    padding: 2rem;
+    min-height: 400px; /* Aumenta el tamaño del contenedor */
+    text-align: center;
+    transition: all 0.3s ease;
+}
+
+.infographic-placeholder:hover {
+    border-color: var(--color-primary);
+    background-color: var(--color-surface-dark);
+}
+
+
+/* --- Referencias Bibliográficas --- */
+.reference-list li {
+    padding-left: 1.5em;
+    position: relative;
+    line-height: 1.7;
+}
+.reference-list li::before {
+    content: '❖';
+    position: absolute;
+    left: 0;
+    top: 0;
+    color: var(--color-primary);
+}
+.reference-link {
+    color: var(--color-primary);
+    text-decoration: none;
+    font-weight: 500;
+    margin-left: 0.5rem;
+    transition: all 0.2s ease;
+}
+.reference-link:hover {
+    text-decoration: underline;
+    filter: brightness(1.2);
+}
+
+
+/* ---------------------------------- */
+/* 4. Animaciones y Efectos           */
+/* ---------------------------------- */
+.reveal {
+    opacity: 0;
+    transform: translateY(20px);
+    transition: opacity 0.6s ease-out, transform 0.6s ease-out;
+}
+.reveal.visible {
+    opacity: 1;
+    transform: translateY(0);
+}
+
+.heart-pulse {
+  display: inline-block;
+  animation: pulse 1.5s infinite;
+}
+
+@keyframes pulse {
+  0% { transform: scale(1); }
+  50% { transform: scale(1.2); }
+  100% { transform: scale(1); }
+}
+
+@keyframes fadeIn {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+
+
+/* ---------------------------------- */
+/* 5. Chatbot                         */
+/* ---------------------------------- */
+.chatbot-fab {
+    position: fixed;
+    bottom: 2rem;
+    right: 2rem;
+    width: 4rem;
+    height: 4rem;
+    background: linear-gradient(45deg, var(--color-primary), var(--color-primary-dark));
+    border-radius: 50%;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    color: white;
+    cursor: pointer;
+    box-shadow: 0 4px 20px rgba(0,0,0,0.3);
+    z-index: 1000;
+    transition: all 0.3s ease;
+}
+.chatbot-fab:hover {
+    transform: scale(1.1);
+    box-shadow: 0 6px 25px rgba(217, 70, 239, 0.4);
+}
+.chatbot-fab.hidden {
+    transform: scale(0);
+}
+
+.chat-window {
+    position: fixed;
+    bottom: 7rem;
+    right: 2rem;
+    width: 360px;
+    height: 500px;
+    background-color: var(--color-surface);
+    border-radius: 12px;
+    box-shadow: 0 10px 30px rgba(0,0,0,0.4);
+    z-index: 1000;
+    display: flex;
+    flex-direction: column;
+    overflow: hidden;
+    transform: scale(0.95) translateY(20px);
+    opacity: 0;
+    visibility: hidden;
+    transition: all 0.3s ease-out;
+}
+.chat-window.open {
+    transform: scale(1) translateY(0);
+    opacity: 1;
+    visibility: visible;
+}
+
+.chat-header {
+    padding: 1rem;
+    background-color: var(--color-surface-light);
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    border-bottom: 1px solid var(--color-border);
+}
+
+.chat-header button {
+    font-size: 1.5rem;
+    line-height: 1;
+    background: none;
+    border: none;
+    cursor: pointer;
+}
+
+.chat-body {
+    flex-grow: 1;
+    padding: 1rem;
+    overflow-y: auto;
+    display: flex;
+    flex-direction: column;
+    gap: 1rem;
+}
+
+.chat-message {
+    max-width: 80%;
+    padding: 0.75rem 1rem;
+    border-radius: 12px;
+    line-height: 1.4;
+}
+.chat-message p {
+    margin: 0;
+}
+
+.chat-message.bot {
+    background-color: var(--color-surface-light);
+    color: var(--color-text-secondary);
+    align-self: flex-start;
+    border-bottom-left-radius: 4px;
+}
+
+.chat-message.user {
+    background-color: var(--color-primary);
+    color: white;
+    align-self: flex-end;
+    border-bottom-right-radius: 4px;
+}
+
+.chat-message.typing-indicator {
+    padding: 1rem;
+}
+.chat-message.typing-indicator span {
+    display: inline-block;
+    width: 8px;
+    height: 8px;
+    border-radius: 50%;
+    background-color: var(--color-text-muted);
+    margin: 0 2px;
+    animation: typing-bounce 1.4s infinite ease-in-out both;
+}
+.chat-message.typing-indicator span:nth-child(1) {
+    animation-delay: -0.32s;
+}
+.chat-message.typing-indicator span:nth-child(2) {
+    animation-delay: -0.16s;
+}
+
+@keyframes typing-bounce {
+    0%, 80%, 100% {
+        transform: scale(0);
+    } 40% {
+        transform: scale(1.0);
+    }
+}
+
+.chat-footer {
+    padding: 0.75rem;
+    display: flex;
+    gap: 0.5rem;
+    border-top: 1px solid var(--color-border);
+}
+
+.chat-input {
+    flex-grow: 1;
+    border: none;
+    background-color: var(--color-surface-dark);
+    padding: 0.75rem;
+    border-radius: 8px;
+    color: var(--color-text-primary);
+}
+.chat-input:focus {
+    outline: none;
+    box-shadow: 0 0 0 2px var(--color-primary);
+}
+
+.chat-send-button {
+    background-color: var(--color-primary);
+    border: none;
+    color: white;
+    padding: 0.75rem;
+    border-radius: 8px;
+    cursor: pointer;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    transition: background-color 0.2s;
+}
+.chat-send-button:hover {
+    background-color: var(--color-primary-dark);
+}
